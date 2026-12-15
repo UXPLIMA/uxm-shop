@@ -1,0 +1,123 @@
+name: uxmShop
+version: '${version}'
+main: com.uxplima.shop.bootstrap.ShopPlugin
+loader: com.uxplima.shop.bootstrap.ShopLoader
+api-version: '26.2'
+authors: ['UXPLIMA']
+description: 'Two shops in one jar: an operator catalogue and player shops with virtual stock.'
+website: 'https://www.uxplima.com'
+folia-supported: true
+
+dependencies:
+  server:
+    Geyser-Spigot:
+      load: BEFORE
+      required: false
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+    Vault:
+      load: BEFORE
+      required: false
+    VaultUnlocked:
+      load: BEFORE
+      required: false
+    PlayerPoints:
+      load: BEFORE
+      required: false
+    EcoBits:
+      load: BEFORE
+      required: false
+    Treasury:
+      load: BEFORE
+      required: false
+    floodgate:
+      load: BEFORE
+      required: false
+    mcMMO:
+      load: BEFORE
+      required: false
+
+permissions:
+  uxmshop.use:
+    description: Open the shop
+    default: true
+  uxmshop.value:
+    description: Ask what an item is worth
+    default: true
+  uxmshop.sell.hand:
+    description: Sell the item in your hand
+    default: true
+  uxmshop.sell.all:
+    description: Sell everything of one kind in your inventory
+    default: true
+  uxmshop.sell.window:
+    description: Sell through the sell window
+    default: true
+  uxmshop.shops:
+    description: Open a player shop somebody else runs
+    default: true
+  uxmshop.myshop:
+    description: Run your own player shop
+    default: true
+  uxmshop.section.*:
+    description: Every section of the catalogue, including the ones an operator adds later
+    default: op
+  uxmshop.rank.*:
+    description: Every price rank an operator writes, including the ones added later
+    default: op
+
+  uxmshop.bypass.tax:
+    description: Sell without the tax the server takes
+    default: op
+  uxmshop.bypass.blacklist:
+    description: Trade an item the server has blacklisted
+    default: op
+  uxmshop.editor:
+    description: Open the editor and change the catalogue in game
+    default: op
+
+  uxmshop.admin.*:
+    description: Everything an operator does with this plugin
+    default: op
+    children:
+      uxmshop.admin.shop: true
+      uxmshop.admin.modifier: true
+      uxmshop.admin.iteminfo: true
+      uxmshop.admin.logs: true
+      uxmshop.admin.reset: true
+      uxmshop.admin.prune: true
+      uxmshop.admin.doctor: true
+      uxmshop.admin.version: true
+      uxmshop.admin.reload: true
+      uxmshop.admin.language: true
+  uxmshop.admin.shop:
+    description: Open and change any player shop
+    default: op
+  uxmshop.admin.modifier:
+    description: Run a price modifier
+    default: op
+  uxmshop.admin.iteminfo:
+    description: Read what the shop knows about the item in your hand
+    default: op
+  uxmshop.admin.logs:
+    description: Read the audit trail
+    default: op
+  uxmshop.admin.reset:
+    description: Put a price or a stock back to where it started
+    default: op
+  uxmshop.admin.prune:
+    description: Delete what a retention rule has aged out
+    default: op
+  uxmshop.admin.doctor:
+    description: Ask how this plugin is
+    default: op
+  uxmshop.admin.version:
+    description: Read the version this server runs
+    default: op
+  uxmshop.admin.reload:
+    description: Read the configuration and the catalogue again
+    default: op
+  uxmshop.admin.language:
+    description: Set or clear the language another player reads
+    default: op

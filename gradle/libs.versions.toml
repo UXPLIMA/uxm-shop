@@ -1,0 +1,7 @@
+# Libraries the shared `uxm` catalog does not carry.
+
+[versions]
+treasury = "1.2.0"
+
+[libraries]
+treasury-api = { module = "me.lokka30:treasury-api", version.ref = "treasury" }
