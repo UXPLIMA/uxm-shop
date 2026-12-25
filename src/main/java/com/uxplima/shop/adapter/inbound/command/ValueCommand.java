@@ -20,7 +20,7 @@ import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = ValueCommand.KEY, fallbackName = "value", description = "What the item in your hand is worth")
+@FromConfig(value = ValueCommand.KEY, fallbackName = "value", description = "See what the item in your hand is worth")
 public final class ValueCommand {
 
     public static final String KEY = "value";

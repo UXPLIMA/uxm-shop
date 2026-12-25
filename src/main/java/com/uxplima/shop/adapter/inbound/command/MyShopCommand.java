@@ -38,7 +38,7 @@ import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = MyShopCommand.KEY, fallbackName = "myshop", description = "Your own shops")
+@FromConfig(value = MyShopCommand.KEY, fallbackName = "myshop", description = "Open your own shops")
 public final class MyShopCommand {
 
     public static final String KEY = "myshop";
@@ -97,10 +97,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "open",
-            fallbackName = "open",
-            description = "Open a shop behind the container you are looking at")
+    @FromConfig(value = "open", fallbackName = "open", description = "Make the container you look at a server shop")
     @PlayerOnly
     public void open(Sender sender) {
         Player player = player(sender);
@@ -115,7 +112,7 @@ public final class MyShopCommand {
         });
     }
 
-    @FromConfig(value = "close", fallbackName = "close", description = "Close a shop and take everything in it back")
+    @FromConfig(value = "close", fallbackName = "close", description = "Close your shop and take everything back")
     @PlayerOnly
     public void close(Sender sender) {
         Player player = player(sender);
@@ -123,7 +120,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "add", fallbackName = "add", description = "Add the item in your hand as a line of your shop")
+    @FromConfig(value = "add", fallbackName = "add", description = "Add the item in your hand to your shop")
     @PlayerOnly
     public void add(Sender sender, @Arg("buy") String buy, @Arg("sell") String sell, @Arg("match") String match) {
         Player player = player(sender);
@@ -151,10 +148,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "stock",
-            fallbackName = "stock",
-            description = "Put items from your inventory into a line of your shop")
+    @FromConfig(value = "stock", fallbackName = "stock", description = "Restock an item from your inventory")
     @PlayerOnly
     public void restock(Sender sender, @Arg("offer") int offer, @Arg("amount") int amount) {
         Player player = player(sender);
@@ -162,7 +156,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "take", fallbackName = "take", description = "Take items out of a line of your shop")
+    @FromConfig(value = "take", fallbackName = "take", description = "Take stock out of your shop")
     @PlayerOnly
     public void withdraw(Sender sender, @Arg("offer") int offer, @Arg("amount") int amount) {
         Player player = player(sender);
@@ -170,7 +164,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "remove", fallbackName = "remove", description = "Take a line off your shop")
+    @FromConfig(value = "remove", fallbackName = "remove", description = "Remove an item from your shop")
     @PlayerOnly
     public void removeOffer(Sender sender, @Arg("offer") int offer) {
         Player player = player(sender);
@@ -178,7 +172,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "price", fallbackName = "price", description = "Change what a line charges")
+    @FromConfig(value = "price", fallbackName = "price", description = "Change the price of an item in your shop")
     @PlayerOnly
     public void reprice(Sender sender, @Arg("offer") int offer, @Arg("buy") String buy, @Arg("sell") String sell) {
         Player player = player(sender);
@@ -188,7 +182,10 @@ public final class MyShopCommand {
                 stock.reprice(player.getUniqueId(), offer, price(buy, currency), price(sell, currency), currency)));
     }
 
-    @FromConfig(value = "staff-add", fallbackName = "staff add", description = "Let somebody else restock and reprice")
+    @FromConfig(
+            value = "staff-add",
+            fallbackName = "staff add",
+            description = "Let a player restock and reprice your shop")
     @PlayerOnly
     public void addStaff(Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String name) {
         Player player = player(sender);
@@ -199,7 +196,7 @@ public final class MyShopCommand {
                         player, shop -> back(player, shops.addStaff(player.getUniqueId(), shop.id(), helper))));
     }
 
-    @FromConfig(value = "staff-remove", fallbackName = "staff remove", description = "Take somebody off your shop")
+    @FromConfig(value = "staff-remove", fallbackName = "staff remove", description = "Remove a helper from your shop")
     @PlayerOnly
     public void removeStaff(Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String name) {
         Player player = player(sender);
@@ -211,10 +208,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(
-            value = "list",
-            fallbackName = "list",
-            description = "Every shop on the server, so a player can find one")
+    @FromConfig(value = "list", fallbackName = "list", description = "List every player shop")
     @PlayerOnly
     public void list(Sender sender) {
         Player player = player(sender);
@@ -222,7 +216,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "find", fallbackName = "find", description = "Which shops sell what you are holding")
+    @FromConfig(value = "find", fallbackName = "find", description = "Find the shops that sell the item in your hand")
     @PlayerOnly
     public void find(Sender sender) {
         Player player = player(sender);
@@ -243,7 +237,7 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "profits", fallbackName = "profits", description = "What your shops earned and spent, per item")
+    @FromConfig(value = "profits", fallbackName = "profits", description = "See what your shops earned and spent")
     @PlayerOnly
     public void profits(Sender sender) {
         Player player = player(sender);
@@ -258,7 +252,10 @@ public final class MyShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "profits-clear", fallbackName = "profits clear", description = "Start the profit report again")
+    @FromConfig(
+            value = "profits-clear",
+            fallbackName = "profits clear",
+            description = "Reset your shops' profit report")
     @PlayerOnly
     public void clearProfits(Sender sender) {
         Player player = player(sender);

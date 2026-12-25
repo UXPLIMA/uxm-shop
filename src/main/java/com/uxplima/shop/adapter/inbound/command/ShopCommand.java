@@ -58,7 +58,7 @@ public final class ShopCommand {
     }
 
     @Permission(USE)
-    @FromConfig(value = "open", fallbackName = "open", description = "Open one section of the shop straight away")
+    @FromConfig(value = "open", fallbackName = "open", description = "Open one section of the shop")
     @PlayerOnly
     public void openSection(Sender sender, @Arg("section") @SuggestUsing(SectionSuggestions.KEY) String section) {
         Player player = player(sender);
@@ -76,10 +76,7 @@ public final class ShopCommand {
         }
     }
 
-    @FromConfig(
-            value = "lang",
-            fallbackName = "lang",
-            description = "Say what language this player reads, and what else this server has")
+    @FromConfig(value = "lang", fallbackName = "lang", description = "Show your language and the ones you can pick")
     @PlayerOnly
     public void language(Sender sender) {
         Player player = player(sender);
@@ -90,10 +87,7 @@ public final class ShopCommand {
         messages.send(player, Keys.LANGUAGE_CHOICES, Text.component("languages", available(player)));
     }
 
-    @FromConfig(
-            value = "lang-set",
-            fallbackName = "lang set",
-            description = "Read this plugin in one language, whatever the client is set to")
+    @FromConfig(value = "lang-set", fallbackName = "lang set", description = "Choose the language you read")
     @PlayerOnly
     public void setLanguage(Sender sender, @Arg("language") @SuggestUsing(LanguageSuggestions.KEY) String language) {
         Player player = player(sender);
@@ -118,10 +112,7 @@ public final class ShopCommand {
         messages.send(player, Keys.LANGUAGE_CHANGED, Text.placeholder("language", LanguageNames.of(locale)));
     }
 
-    @FromConfig(
-            value = "lang-reset",
-            fallbackName = "lang reset",
-            description = "Follow the client again, as a player who never chose anything does")
+    @FromConfig(value = "lang-reset", fallbackName = "lang reset", description = "Go back to your game's language")
     @PlayerOnly
     public void resetLanguage(Sender sender) {
         Player player = player(sender);
@@ -135,7 +126,7 @@ public final class ShopCommand {
     @FromConfig(
             value = "lang-set-player",
             fallbackName = "lang set-player",
-            description = "Set the language another player reads")
+            description = "Set another player's language")
     @Permission("uxmshop.admin.language")
     public void setLanguageOf(
             Sender sender,
@@ -147,7 +138,7 @@ public final class ShopCommand {
     @FromConfig(
             value = "lang-reset-player",
             fallbackName = "lang reset-player",
-            description = "Clear the language another player chose")
+            description = "Clear another player's language choice")
     @Permission("uxmshop.admin.language")
     public void resetLanguageOf(Sender sender, @Arg("player") @SuggestUsing(PlayerNames.KEY) String name) {
         anotherPlayer().reset(sender.bukkit(), name);
