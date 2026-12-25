@@ -28,12 +28,13 @@ import com.uxplima.uxmlib.command.annotation.annotations.Permission;
 import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.health.HealthCheck;
+import com.uxplima.uxmlib.health.HealthLines;
 import com.uxplima.uxmlib.health.HealthReport;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmshop", description = "Administer the shop")
+@FromConfig(value = AdminCommand.KEY, fallbackName = "uxmshop", description = "Manage the shop")
 public final class AdminCommand {
 
     public static final String KEY = "uxmshop";
@@ -79,7 +80,7 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.USAGE);
     }
 
-    @FromConfig(value = "reload", fallbackName = "reload", description = "Read the configuration and the content again")
+    @FromConfig(value = "reload", fallbackName = "reload", description = "Reload the config and content files")
     @Permission("uxmshop.admin.reload")
     public void reload(Sender sender) {
         long startedAt = System.nanoTime();
@@ -93,13 +94,13 @@ public final class AdminCommand {
         messages.send(sender.bukkit(), Keys.RELOADED, Text.placeholder("ms", String.valueOf(millis)));
     }
 
-    @FromConfig(value = "version", fallbackName = "version", description = "Read the version this server runs")
+    @FromConfig(value = "version", fallbackName = "version", description = "Show the plugin version")
     @Permission("uxmshop.admin.version")
     public void version(Sender sender) {
         messages.send(sender.bukkit(), Keys.VERSION, Text.placeholder("version", version));
     }
 
-    @FromConfig(value = "logs", fallbackName = "logs", description = "What one player traded, newest first")
+    @FromConfig(value = "logs", fallbackName = "logs", description = "Show a player's trades, newest first")
     @Permission("uxmshop.admin.logs")
     public void logs(
             Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String name, @Arg("page") int page) {
@@ -115,7 +116,10 @@ public final class AdminCommand {
         });
     }
 
-    @FromConfig(value = "logs-direction", fallbackName = "logs direction", description = "The same, one direction only")
+    @FromConfig(
+            value = "logs-direction",
+            fallbackName = "logs direction",
+            description = "Show only a player's purchases or only their sales")
     @Permission("uxmshop.admin.logs")
     public void logsOneWay(
             Sender sender,
@@ -133,7 +137,7 @@ public final class AdminCommand {
                 () -> reports.sayLog(sender.bukkit(), reports.pageFor(found.get(), Optional.of(way), wanted), wanted));
     }
 
-    @FromConfig(value = "prune", fallbackName = "prune", description = "Delete rows older than a number of days")
+    @FromConfig(value = "prune", fallbackName = "prune", description = "Delete trades older than a number of days")
     @Permission("uxmshop.admin.prune")
     public void prune(Sender sender, @Arg("days") int days) {
         scheduler.async(() -> {
@@ -149,7 +153,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "adminshop",
             fallbackName = "adminshop",
-            description = "Open a shop behind the container you are looking at")
+            description = "Make the container you look at a server shop")
     @Permission("uxmshop.admin.shop")
     @PlayerOnly
     public void adminShop(Sender sender) {
@@ -172,7 +176,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "iteminfo",
             fallbackName = "iteminfo",
-            description = "The item in your hand, in a form you can paste into a content file")
+            description = "Show the item in your hand as text for a config file")
     @Permission("uxmshop.admin.iteminfo")
     @PlayerOnly
     public void itemInfo(Sender sender) {
@@ -191,7 +195,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "modifier-all",
             fallbackName = "modifier all",
-            description = "Give one player a multiplier over the whole shop")
+            description = "Give a player a price multiplier for the whole shop")
     @Permission("uxmshop.admin.modifier")
     public void modifyEverything(
             Sender sender,
@@ -203,7 +207,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "modifier-section",
             fallbackName = "modifier section",
-            description = "Give one player a multiplier over one section")
+            description = "Give a player a price multiplier for one section")
     @Permission("uxmshop.admin.modifier")
     public void modifySection(
             Sender sender,
@@ -216,7 +220,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "modifier-line",
             fallbackName = "modifier line",
-            description = "Give one player a multiplier over one line")
+            description = "Give a player a price multiplier for one item")
     @Permission("uxmshop.admin.modifier")
     public void modifyLine(
             Sender sender,
@@ -234,7 +238,7 @@ public final class AdminCommand {
     @FromConfig(
             value = "modifier-clear",
             fallbackName = "modifier clear",
-            description = "Take every modifier off a player")
+            description = "Remove every price multiplier of a player")
     @Permission("uxmshop.admin.modifier")
     public void clearModifiers(Sender sender, @Arg("player") @SuggestUsing(PlayerSuggestions.KEY) String name) {
         Optional<UUID> found = players.byName(name);
@@ -248,7 +252,7 @@ public final class AdminCommand {
         });
     }
 
-    @FromConfig(value = "resetprice", fallbackName = "resetprice", description = "Put one line back on its base price")
+    @FromConfig(value = "resetprice", fallbackName = "resetprice", description = "Reset an item to its base price")
     @Permission("uxmshop.admin.reset")
     public void resetPrice(
             Sender sender,
@@ -260,10 +264,7 @@ public final class AdminCommand {
         });
     }
 
-    @FromConfig(
-            value = "resetstock",
-            fallbackName = "resetstock",
-            description = "Start the server stock of one line again")
+    @FromConfig(value = "resetstock", fallbackName = "resetstock", description = "Reset the server stock of an item")
     @Permission("uxmshop.admin.reset")
     public void resetStock(
             Sender sender,
@@ -277,10 +278,7 @@ public final class AdminCommand {
         });
     }
 
-    @FromConfig(
-            value = "resetquota",
-            fallbackName = "resetquota",
-            description = "Start one player's allowance of one line again")
+    @FromConfig(value = "resetquota", fallbackName = "resetquota", description = "Reset a player's limit on an item")
     @Permission("uxmshop.admin.reset")
     public void resetQuota(
             Sender sender,
@@ -331,10 +329,7 @@ public final class AdminCommand {
         void apply(UUID player, BigDecimal factor);
     }
 
-    @FromConfig(
-            value = "doctor",
-            fallbackName = "doctor",
-            description = "Say how this plugin is, in one line per thing that can be wrong")
+    @FromConfig(value = "doctor", fallbackName = "doctor", description = "Check the plugin and list any problem")
     @Permission("uxmshop.admin.doctor")
     public void doctor(Sender sender) {
         messages.send(sender.bukkit(), Keys.DOCTOR_HEADER);
@@ -342,6 +337,7 @@ public final class AdminCommand {
     }
 
     private void say(Sender sender, HealthReport report) {
+        HealthLines lines = new HealthLines(messages, Keys.DOCTOR_CHECKS);
         for (HealthReport.Entry entry : report.entries()) {
             messages.send(
                     sender.bukkit(),
@@ -350,8 +346,8 @@ public final class AdminCommand {
                         case WARN -> Keys.DOCTOR_WARN;
                         case FAIL -> Keys.DOCTOR_FAIL;
                     },
-                    Text.placeholder("check", entry.name()),
-                    Text.placeholder("said", entry.result().message()));
+                    Text.component("check", lines.name(sender.bukkit(), entry)),
+                    Text.component("said", lines.said(sender.bukkit(), entry)));
         }
         messages.send(sender.bukkit(), report.hasFailure() ? Keys.DOCTOR_UNWELL : Keys.DOCTOR_WELL);
     }

@@ -30,7 +30,7 @@ import com.uxplima.uxmlib.scheduler.Scheduler;
 import com.uxplima.uxmlib.text.Text;
 import com.uxplima.uxmlib.text.message.Messages;
 
-@FromConfig(value = EditorCommand.KEY, fallbackName = "shopedit", description = "Edit the catalogue in game")
+@FromConfig(value = EditorCommand.KEY, fallbackName = "shopedit", description = "Edit the shop in game")
 public final class EditorCommand {
 
     public static final String KEY = "shopedit";
@@ -66,7 +66,7 @@ public final class EditorCommand {
     @FromConfig(
             value = "section",
             fallbackName = "section",
-            description = "Start a section from nothing, with the item in your hand as its icon")
+            description = "Create a section with the item in your hand as its icon")
     @Permission("uxmshop.editor")
     @PlayerOnly
     public void section(Sender sender, @Arg("section") String section) {
@@ -76,7 +76,7 @@ public final class EditorCommand {
         scheduler.async(() -> answers.say(sender, editor.createSection(id, icon, currency.get())));
     }
 
-    @FromConfig(value = "add", fallbackName = "add", description = "Add the item in your hand to a section, at a price")
+    @FromConfig(value = "add", fallbackName = "add", description = "Add the item in your hand to a section")
     @Permission("uxmshop.editor")
     @PlayerOnly
     public void add(
@@ -104,7 +104,7 @@ public final class EditorCommand {
                         MatchMode.materialOnly())));
     }
 
-    @FromConfig(value = "price", fallbackName = "price", description = "Change what one line charges")
+    @FromConfig(value = "price", fallbackName = "price", description = "Change the price of an item")
     @Permission("uxmshop.editor")
     public void price(
             Sender sender,
@@ -118,7 +118,7 @@ public final class EditorCommand {
                 editor.reprice(new SectionId(section), new LineId(line), price(buy, money), price(sell, money))));
     }
 
-    @FromConfig(value = "match", fallbackName = "match", description = "Change how strictly one line matches an item")
+    @FromConfig(value = "match", fallbackName = "match", description = "Change how exactly an item has to match")
     @Permission("uxmshop.editor")
     public void match(
             Sender sender,
@@ -135,7 +135,7 @@ public final class EditorCommand {
         scheduler.async(() -> answers.say(sender, editor.rematch(new SectionId(section), new LineId(line), parsed)));
     }
 
-    @FromConfig(value = "remove", fallbackName = "remove", description = "Take one line out of a section")
+    @FromConfig(value = "remove", fallbackName = "remove", description = "Remove an item from a section")
     @Permission("uxmshop.editor")
     public void remove(
             Sender sender,
@@ -144,16 +144,13 @@ public final class EditorCommand {
         scheduler.async(() -> answers.say(sender, editor.removeLine(new SectionId(section), new LineId(line))));
     }
 
-    @FromConfig(
-            value = "tiles",
-            fallbackName = "tiles",
-            description = "Name the tiles of a window, so a move needs no reading of the file")
+    @FromConfig(value = "tiles", fallbackName = "tiles", description = "List the tiles of a menu by name")
     @Permission("uxmshop.editor")
     public void tiles(Sender sender, @Arg("window") @SuggestUsing(MenuSuggestions.KEY) String window) {
         scheduler.async(() -> answers.say(sender, windows.tiles(window)));
     }
 
-    @FromConfig(value = "move", fallbackName = "move", description = "Move one tile of a window to another slot")
+    @FromConfig(value = "move", fallbackName = "move", description = "Move a menu tile to another slot")
     @Permission("uxmshop.editor")
     public void move(
             Sender sender,
@@ -170,10 +167,7 @@ public final class EditorCommand {
         scheduler.async(() -> answers.say(sender, windows.move(window, tile, seat)));
     }
 
-    @FromConfig(
-            value = "icon",
-            fallbackName = "icon",
-            description = "Draw one tile of a window from the item in your hand")
+    @FromConfig(value = "icon", fallbackName = "icon", description = "Use the item in your hand as a menu tile's icon")
     @Permission("uxmshop.editor")
     @PlayerOnly
     public void icon(

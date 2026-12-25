@@ -14,7 +14,7 @@ import com.uxplima.uxmlib.command.annotation.annotations.PlayerOnly;
 import com.uxplima.uxmlib.command.annotation.annotations.Subcommand;
 import com.uxplima.uxmlib.scheduler.Scheduler;
 
-@FromConfig(value = SellCommand.KEY, fallbackName = "sell", description = "Sell what you are carrying")
+@FromConfig(value = SellCommand.KEY, fallbackName = "sell", description = "Sell the stack in your hand")
 public final class SellCommand {
 
     public static final String KEY = "sell";
@@ -44,7 +44,7 @@ public final class SellCommand {
     }
 
     @Permission(HAND)
-    @FromConfig(value = "hand", fallbackName = "hand", description = "Sell the stack you are holding")
+    @FromConfig(value = "hand", fallbackName = "hand", description = "Sell the stack in your hand")
     @PlayerOnly
     public void hand(Sender sender) {
         Player player = player(sender);
@@ -52,10 +52,7 @@ public final class SellCommand {
     }
 
     @Permission(ALL)
-    @FromConfig(
-            value = "all",
-            fallbackName = "all",
-            description = "Sell everything in your inventory the catalogue buys")
+    @FromConfig(value = "all", fallbackName = "all", description = "Sell everything the shop buys from your inventory")
     @PlayerOnly
     public void all(Sender sender) {
         Player player = player(sender);
@@ -63,10 +60,7 @@ public final class SellCommand {
     }
 
     @Permission(WINDOW)
-    @FromConfig(
-            value = "window",
-            fallbackName = "window",
-            description = "Open a window to drop what you want to sell into")
+    @FromConfig(value = "window", fallbackName = "window", description = "Open a window to put items to sell in")
     @PlayerOnly
     public void openWindow(Sender sender) {
         Player player = player(sender);
